@@ -50,7 +50,7 @@ Step 3 — Build & install Iyal TV Home BEFORE disabling Tata Play Home
 
 Step 4 — Debloat in small batches & verify
 - Apply `debloat/disabled-packages.txt` using `debloat/apply.ps1` (disables Tata Play/Accedo launchers, recharge popups, KPI telemetry, OTA updaters, Technicolor DTV/CAS/diagnostic bloat, unused Google TV recommendations/games/music, calendar/contacts sync, and print spooler).
-- Screenshot Home, Settings grid, Special access, Language picker (System / தமிழ் / Thamizh / English), and Profiles after applying.
+- Screenshot Home, More Apps, Settings grid, Special access, and Profiles after applying.
 - Reboot once, reconnect ADB, confirm all 33 packages remain disabled (`pm list packages -d`), confirm `com.iyal.tv.launcher` comes straight up as Home, and confirm zero `AndroidRuntime:E` crashes.
 
 Step 5 — Configure AdGuard Private DNS (optional)
