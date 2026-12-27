@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elvanparthasarathy.github.io/tataplay-bingeplus-androidtv/sitemap.xml
