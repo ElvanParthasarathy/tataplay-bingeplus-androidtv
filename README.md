@@ -61,13 +61,13 @@ This guide covers everything people search for on `usw4026tat`:
 | **Home Screen** — clean Android TV layout, pinned apps, My Apps & Get More Apps | ![Tata Play Binge+ clean Android TV Home screen](screenshots/home.png) |
 | **More Apps Shelf** — Kodi, Play Store, Send Files to TV, USB Mounter | ![Tata Play Binge+ More Apps shelf on Android 11](screenshots/more-apps.png) |
 | **Settings Grid** — Network, System, Profiles, Apps, Sound, Button Remapper, Language, Update, About, Special access | ![Tata Play Binge+ custom Android TV Settings grid](screenshots/settings-grid.png) |
-| **Hidden Special Access** — Display over other apps, Install unknown apps, Usage, Notification, PIP, All files, Default Home, Captions, Default volume | ![Hidden Android 11 Special access settings on usw4026tat](screenshots/special-access.png) |
-| **Wi-Fi Quick Shelf** — instant Network settings shortcut | ![Wi-Fi context shelf on Tata Play Binge+ Android TV](screenshots/wifi-shelf.png) |
+| **Hidden Special Access** — Display over other apps, Install unknown apps, Usage, Notification, PIP, All files, Default Home, Captions, Default volume | ![Hidden Android 11 Special access settings on usw4026tat](screenshots/special-access-en.png) |
+| **Wi-Fi Quick Shelf** — instant Network settings shortcut | ![Wi-Fi context shelf on Tata Play Binge+ Android TV](screenshots/wifi-settings-en.png) |
 | **App Context Shelf** — App info & last-opened timestamp | ![YouTube app context shelf with last opened time](screenshots/youtube-shelf.png) |
-| **Profiles Switcher** — local household profiles with edit shortcut | ![Profiles switcher on Tata Play Binge+ Android TV](screenshots/profiles-pane.png) |
-| **Edit Profile** — rename and customize avatars locally | ![Edit profile screen on Iyal TV Home](screenshots/profile-edit.png) |
+| **Profiles Switcher** — local household profiles with edit shortcut | ![Profiles switcher on Tata Play Binge+ Android TV](screenshots/profiles-switcher-en.png) |
+| **Edit Profile** — rename and customize avatars locally | ![Edit profile screen on Iyal TV Home](screenshots/profile-editor-en.png) |
 | **Profile Icon Picker** — avatars and gradient colors | ![Avatar icon picker on Android TV launcher](screenshots/profile-icon.png) |
-| **Home Language Picker** — available launcher languages | ![Home language selector showing System default, Tamil, Thamizh, English](screenshots/language-picker.png) |
+| **Home Language Picker** — available launcher languages | ![Home language selector showing System default, Tamil, Thamizh, English](screenshots/language-selector-en.png) |
 
 *Available launcher languages: English, System default, Tamil, Thamizh, plus inherited locales from the launcher repository.*
 
