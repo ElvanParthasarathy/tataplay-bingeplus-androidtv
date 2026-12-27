@@ -1,0 +1,51 @@
+# Tata Play Binge+ (Technicolor usw4026tat, Android 11 / SDK 30, RTT4.240808.001)
+# Apply:   .\debloat\apply.ps1 -Device <tv-ip>:5555
+# Restore: .\debloat\restore.ps1 -Device <tv-ip>:5555
+#
+# Rules:
+# - Disable only (`pm disable-user --user 0`), NEVER `pm uninstall`.
+# - Install & confirm Iyal TV Home (`com.iyal.tv.launcher`) as default Home FIRST.
+# - Do NOT disable `tv.accedo.studio.paytv.tatasky` BEFORE enabling ADB via TataPlayAdbTrigger.
+# - KEPT intentionally: com.uei.uas.tataskyhybrid (IR remote), com.tataplay.adbtrigger,
+#   com.technicolor.tv.settings.device.adbenabler, com.google.android.tungsten.setupwraith (Wi-Fi owner).
+
+# Tata Play / Accedo launcher, popups, telemetry, and updater
+tv.accedo.studio.paytv.tatasky
+tv.accedo.studio.paytv.tatasky.blockservice
+tv.accedo.studio.kpi.tataplay
+tv.accedo.paytv.updater                      # already disabled by default on stock firmware
+com.tatasky.atv.padi
+
+# Technicolor OEM OTA, DTV/CAS, diagnostics, and partner bloat
+com.technicolor.ota
+com.technicolor.checkota
+com.technicolor.enableUninstallUpdates
+com.technicolor.leanbacklauncher.partnercustomizer
+com.technicolor.dakota.apptv
+com.technicolor.tplayer
+com.technicolor.android.dtvinput
+com.technicolor.android.dtvprovider.service
+com.technicolor.android.cas.provider
+com.technicolor.android.dvbci.provider
+com.technicolor.android.hddtemperaturemonitor
+com.technicolor.android.usblogservice
+com.technicolor.android.BootupTraceQR
+com.tch.tchdiagnosticssampleapp
+android.autoinstalls.config.technicolor
+android.autoinstalls.config.bcm.device
+
+# Google TV recommendations, screensaver, feedback, unused apps
+com.google.android.tvrecommendations
+com.google.android.backdrop
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+com.google.android.syncadapters.calendar
+com.google.android.play.games                # already disabled by default on stock firmware
+com.google.android.youtube.tvmusic           # already disabled by default on stock firmware
+
+# Unused Android system apps / providers
+com.android.dreams.basic
+com.android.printspooler
+com.android.providers.calendar
+com.android.providers.contacts
+com.android.providers.userdictionary
