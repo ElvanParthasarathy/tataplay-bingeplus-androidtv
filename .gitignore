@@ -1,5 +1,6 @@
 backup/
 *.apk
+!adb-enabler/TataPlayAdbTrigger.apk
 *.aab
 *.keystore
 *.jks
