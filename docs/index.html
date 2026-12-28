@@ -523,7 +523,7 @@
           <div class="step-num">2</div>
           <div>
             <h3>Install Replacement Home Launcher First</h3>
-            <p>Build and install <a href="https://github.com/ElvanParthasarathy/Nyekil-TV-Home">Iyal TV Home</a> (<code>com.iyal.tv.launcher</code>) and confirm it opens when pressing Home before disabling the stock launcher.</p>
+            <p>Build and install <a href="https://github.com/ElvanParthasarathy/Nyekil-TV-Home">Iyal TV Home</a> (<code>com.iyal.tv.launcher</code>) with <code>-PgoogleAccountsEnabled=false</code>. Create a local profile on first launch. Confirm Home opens Iyal before disabling the stock launcher.</p>
             <div class="code-wrap">
               <button class="copy-btn" data-copy="adb -s <tv-ip>:5555 install -r app-release.apk&#10;adb -s <tv-ip>:5555 shell cmd package set-home-activity com.iyal.tv.launcher/.MainActivity">Copy</button>
               <pre>adb -s &lt;tv-ip&gt;:5555 install -r app-release.apk
@@ -571,6 +571,19 @@ adb -s &lt;tv-ip&gt;:5555 shell settings put global private_dns_specifier dns.ad
       </div>
     </section>
 
+    <section id="performance">
+      <div class="section-head">
+        <div class="kicker">Performance on Android 11</div>
+        <h2>How smooth is navigation?</h2>
+        <p>We tested at 1080p with 0.5× animations. <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv/blob/main/RAM-REPORT.md#navigation-tests-on-android-11">Read the measurements and limitations</a>.</p>
+      </div>
+      <div class="compare">
+        <div class="card"><h3>Rapid navigation</h3><p>Iyal TV Home reduced janky frames from 50.3% to 36.6% over six runs per build. For isolated presses, jank rose from 31.9% to 35.8%.</p></div>
+        <div class="card"><h3>Screen mirroring</h3><p>Android Settings flagged 28 of 56 frames with scrcpy open and 1 of 56 with it closed in two spaced navigation tests. Keep another way to control the box before closing the preview.</p></div>
+        <div class="card"><h3>Four cameras</h3><p><a href="https://github.com/ElvanParthasarathy/Onizhal">Onizhal</a> plays the focused camera using hardware decoding. Three compatible cameras supply JPEG previews for the other tiles.</p></div>
+      </div>
+    </section>
+
     <section id="screenshots">
       <div class="section-head">
         <div class="kicker">Screenshots</div>
@@ -613,7 +626,7 @@ adb -s &lt;tv-ip&gt;:5555 shell settings put global private_dns_specifier dns.ad
         <div class="foot-links">
           <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv">GitHub</a>
           <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv/blob/main/PROMPT.md">PROMPT.md</a>
-          <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv/blob/main/RAM-REPORT.md">RAM Report</a>
+          <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv/blob/main/RAM-REPORT.md">RAM and performance report</a>
           <a href="https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv/blob/main/CREDITS.md">Credits</a>
           <a href="https://github.com/ElvanParthasarathy/Nyekil-TV-Home">Iyal TV Home</a>
         </div>

@@ -98,16 +98,16 @@ Steps (full details in [`adb-enabler/Installation.md`](adb-enabler/Installation.
 
 ## Install Replacement Home Launcher FIRST (Home Guard)
 
-Clone and build **[Nyekil-TV-Home](https://github.com/ElvanParthasarathy/Nyekil-TV-Home)** with `-PgoogleAccountsEnabled=true`:
+Clone and build **[Nyekil-TV-Home](https://github.com/ElvanParthasarathy/Nyekil-TV-Home)** with `-PgoogleAccountsEnabled=false`:
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 Push-Location launcher
-.\gradlew.bat --no-daemon -PgoogleAccountsEnabled=true assembleRelease
+.\gradlew.bat --no-daemon -PgoogleAccountsEnabled=false testReleaseUnitTest lintRelease assembleRelease
 Pop-Location
 adb -s <tv-ip>:5555 install -r launcher/app/build/outputs/apk/release/app-release.apk
 adb -s <tv-ip>:5555 shell cmd package set-home-activity com.iyal.tv.launcher/.MainActivity
 ```
-Press **Home** and verify `com.iyal.tv.launcher` opens before disabling the Tata Play launcher.
+On a fresh installation, create the first local profile. Updates preserve existing profiles. Press **Home** and verify `com.iyal.tv.launcher` opens before disabling the Tata Play launcher.
 
 ---
 
@@ -147,6 +147,14 @@ adb -s <tv-ip>:5555 shell settings put global private_dns_mode opportunistic
 Open **[`PROMPT.md`](PROMPT.md)** and paste it directly into Antigravity (or any coding agent with ADB access) to run backup, launcher setup, debloating, DNS, and verification safely.
 
 ---
+
+## Performance on Tata Play Binge+
+
+We kept the 1080p interface and all three animation scales at 0.5×. To diagnose menu lag, compare Android Settings with and without screen mirroring. If scrcpy is your only remote, arrange another control method first.
+
+With mirroring closed, the updated Iyal TV Home reduced rapid navigation jank from **50.3% to 36.6%** across six runs per build. Jank for isolated presses rose from **31.9% to 35.8%**. [See the test method, frame times and limitations](RAM-REPORT.md#navigation-tests-on-android-11).
+
+For four cameras, [Onizhal](https://github.com/ElvanParthasarathy/Onizhal) uses hardware video for the focused camera and JPEG snapshots for the other tiles on this box. Each camera needs a compatible snapshot endpoint for previews.
 
 ## RAM Report
 See **[`RAM-REPORT.md`](RAM-REPORT.md)** for full `dumpsys meminfo` and `/proc/meminfo` measurements:

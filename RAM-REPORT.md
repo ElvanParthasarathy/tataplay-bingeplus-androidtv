@@ -61,3 +61,34 @@ Active-session breakdown (`dumpsys meminfo <pid>`):
 - **Active Tata Play / Accedo / PayTV / KPI / updater app processes:** `0`
 - **Packages remaining disabled after reboot:** `33 / 33`
 - Some disabled persistent system APKs (`com.technicolor.ota`, `com.technicolor.android.hddtemperaturemonitor`, `com.technicolor.android.dtvinput`) still spawn empty placeholder shells (`~51 MB` RSS shared pages) because Android initializes `android:persistent="true"` system flags regardless of `pm disable-user`. Their app code/services/UI do not run.
+
+## Navigation tests on Android 11
+
+These results come from a later session than the RAM snapshot above. We used a Technicolor `usw4026tat` at 1080p with all three animation scales at 0.5×.
+
+### Iyal TV Home
+
+The updated launcher waits 135 ms after focus changes before animating the background tint. Android shortened the previous delay at 0.5×. The focused tile still moves immediately.
+
+| Measure | Previous build | Updated build |
+|---|---:|---:|
+| Rapid navigation, frames flagged as janky | 175 / 348 (50.3%) | 128 / 350 (36.6%) |
+| Rapid navigation, median frame time | 20.1 ms | 15.2 ms |
+| Rapid navigation, 95th percentile | 34.1 ms | 33.2 ms |
+| Rapid navigation, missed frame deadlines | 30 | 25 |
+| Single presses, frames flagged as janky | 51 / 160 (31.9%) | 58 / 162 (35.8%) |
+| Single presses, 95th percentile | 35.8 ms | 47.2 ms |
+
+We tested each build six times with scrcpy closed. Each run started on Home and repeated Right, Right, Left, Left three times, pausing one second between bursts. We also tested eight isolated presses per build. We tested the previous build first and reversed the order for the second round. Android's `dumpsys gfxinfo com.iyal.tv.launcher framestats` supplied the counters and timestamps. Percentages pool frames across runs. Frame times span intended vsync to frame completion. Physical remote latency remains unknown.
+
+Rapid navigation improved overall, but individual presses sometimes stuttered more. The first three rapid runs alone favored the previous build (45.8% versus 47.5% jank). The updated launcher used 44,952 KiB total PSS after the final navigation test. No crash or application timeout appeared in the sampled logs. The test preserved existing profiles and did not exercise a fresh install.
+
+### Android Settings and screen mirroring
+
+At 0.5×, Android Settings flagged 28 of 56 frames during spaced navigation with scrcpy running, versus 1 of 56 with the preview closed. These were separate samples on this box. The mirror used the software AVC encoder. Keep another control method available before closing the preview. A temporary 720p interface improved some counters but left long frames in Home, so we restored 1080p.
+
+### Onizhal multiview
+
+The vendor codec configuration advertises one concurrent instance for each Broadcom AVC and HEVC decoder. Multiple RTSP feeds previously triggered software decoding. [Onizhal](https://github.com/ElvanParthasarathy/Onizhal) uses one focused RTSP feed and periodic JPEG previews for the other three cameras on this box.
+
+In two four-camera sessions with mirroring closed, the focused stream used `OMX.bcm.vdec.hevc`. Android top samples showed about 22–33% CPU for Onizhal and 0–1% for `media.swcodec` (100% represents one core). Hot returns to Home took 107 and 116 ms. The system frame counter did not capture the EGL grid, so these readings do not establish video frame rate.
