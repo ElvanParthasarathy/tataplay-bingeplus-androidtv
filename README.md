@@ -12,7 +12,7 @@ This guide covers everything people search for on `usw4026tat`:
 - **Unlock greyed-out USB debugging (ADB)** using the included MIT-licensed `TataPlayAdbTrigger.apk`
 - **Remove the Tata Play "Recharge to continue" popup** without root
 - **Disable 33 bloatware, telemetry, and OTA update packages** (`pm disable-user --user 0`, `0` uninstalled)
-- **Install a fast custom launcher** ([Iyal TV Home](https://github.com/ElvanParthasarathy/Nyekil-TV-Home)) with hidden Android 11 **Special access** settings built in
+- **Install a fast custom launcher** ([Iyal TV Home](https://github.com/ElvanParthasarathy/IyalTVHome)) with hidden Android 11 **Special access** settings built in
 - **Block ads & trackers** with optional AdGuard Private DNS (`dns.adguard-dns.com`)
 - **Full RAM report**, clean screenshots, and a copy-paste **[Antigravity / AI Agent prompt](PROMPT.md)**
 
@@ -98,7 +98,7 @@ Steps (full details in [`adb-enabler/Installation.md`](adb-enabler/Installation.
 
 ## Install Replacement Home Launcher FIRST (Home Guard)
 
-Clone and build **[Nyekil-TV-Home](https://github.com/ElvanParthasarathy/Nyekil-TV-Home)** with `-PgoogleAccountsEnabled=false`:
+Clone and build **[IyalTVHome](https://github.com/ElvanParthasarathy/IyalTVHome)** with `-PgoogleAccountsEnabled=false`:
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 Push-Location launcher
@@ -223,5 +223,5 @@ Yes — zero packages are uninstalled, nothing is rooted, and nothing is flashed
 
 ## Credits & Disclaimer
 - **ADB Enabler (`adb-enabler/`):** Full credit to **[GhostInTheRepo-exe](https://github.com/GhostInTheRepo-exe/Tatasky_Binge_ADB_Enabler)** (MIT License, preserved in [`adb-enabler/LICENSE`](adb-enabler/LICENSE)). See [`CREDITS.md`](CREDITS.md).
-- **Launcher:** **[ElvanParthasarathy/Nyekil-TV-Home](https://github.com/ElvanParthasarathy/Nyekil-TV-Home)** (`com.iyal.tv.launcher`).
+- **Launcher:** **[ElvanParthasarathy/IyalTVHome](https://github.com/ElvanParthasarathy/IyalTVHome)** (`com.iyal.tv.launcher`).
 - Independent community project, not affiliated with Tata Play / Tata Sky, Technicolor, or Google. Use only on hardware you own. If this guide helped revive your set-top box, **star the repository** so others searching for it can find it.

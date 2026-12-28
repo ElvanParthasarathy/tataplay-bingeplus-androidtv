@@ -14,7 +14,7 @@ This repository builds on open-source community work. Full credit goes to the or
 
 ## 2. Iyal TV Home Launcher
 - **Author:** [Elvan Parthasarathy](https://github.com/ElvanParthasarathy)
-- **Repository:** https://github.com/ElvanParthasarathy/Nyekil-TV-Home
+- **Repository:** https://github.com/ElvanParthasarathy/IyalTVHome
 - **Package:** `com.iyal.tv.launcher`
 - Lightweight Android TV launcher with direct boot splash, profiles, button remapper, and a built-in **Special access** menu exposing hidden Android 11 permissions on `usw4026tat`. Available languages: English, System default, Tamil, Thamizh, plus inherited locales.
 

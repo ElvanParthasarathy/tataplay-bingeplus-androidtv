@@ -9,7 +9,7 @@ Convert my Tata Sky / Tata Play Binge+ Android TV set-top box (Technicolor usw40
 
 Repos
 - Guide & debloat repo: https://github.com/ElvanParthasarathy/tataplay-bingeplus-androidtv
-- Launcher repo: https://github.com/ElvanParthasarathy/Nyekil-TV-Home
+- Launcher repo: https://github.com/ElvanParthasarathy/IyalTVHome
 - ADB enabler source (MIT, included in adb-enabler/): https://github.com/GhostInTheRepo-exe/Tatasky_Binge_ADB_Enabler
 
 Hard safety rules (non-negotiable)
@@ -41,7 +41,7 @@ Step 2 — Back up current state
 
 Step 3 — Build & install Iyal TV Home BEFORE disabling Tata Play Home
 - On Windows PowerShell 5.1, set `JAVA_HOME` to Android Studio's JBR (`C:\Program Files\Android\Android Studio\jbr`).
-- Build `Nyekil-TV-Home/launcher` with:
+- Build `IyalTVHome/launcher` with:
   `.\gradlew.bat --no-daemon -PgoogleAccountsEnabled=true testReleaseUnitTest lintRelease assembleRelease`
 - Install via `adb -s <tv-ip>:5555 install -r launcher/app/build/outputs/apk/release/app-release.apk`.
 - Set default Home: `adb -s <tv-ip>:5555 shell cmd package set-home-activity com.iyal.tv.launcher/.MainActivity`.
